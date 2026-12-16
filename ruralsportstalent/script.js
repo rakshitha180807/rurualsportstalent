@@ -8,7 +8,7 @@
   "use strict";
 
   // Backend API Configuration (overrideable via window.API_BASE_URL if needed)
-  const API_BASE_URL = window.API_BASE_URL || "http://127.0.0.1:5000";
+const API_BASE_URL = window.API_BASE_URL || (window.location.protocol === "file:" ? "http://127.0.0.1:5000" : "");
 
   // Media Validation Rules
   const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
