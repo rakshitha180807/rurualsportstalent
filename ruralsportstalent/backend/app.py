@@ -1724,6 +1724,7 @@ def create_app():
     def serve_index():
         return send_from_directory(FRONTEND_DIR, "index.html")
 
+
     @app.route("/<path:filename>")
     def serve_static_files(filename):
         if filename.startswith("api/"):
