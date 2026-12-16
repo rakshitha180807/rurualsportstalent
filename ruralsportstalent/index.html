@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Talent Discovery Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="url(#brandGrad)" />
+              <path d="M20 7L23.5 14.5L31.5 15.6L25.7 21.2L27.1 29.2L20 25.4L12.9 29.2L14.3 21.2L8.5 15.6L16.5 14.5L20 7Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" fill="rgba(255,255,255,0.18)"/>
+              <circle cx="20" cy="20" r="15" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981" />
+                  <stop offset="1" stop-color="#F97316" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Sports Talent</span>
+            <span class="brand-subtitle">Discovery Platform</span>
+          </div>
+        </a>
+        <button id="sidebarClose" class="sidebar-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Onboarding</div>
+        <button class="nav-item" data-view="athlete-registration" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+              <path d="M19 8v6M22 11h-6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Athlete Registration</span>
+        </button>
+
+        <button class="nav-item" data-view="coach-registration" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 11l-3 3-1.5-1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="15" y="4" width="7" height="12" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Coach Registration</span>
+        </button>
+
+        <div class="nav-group-label">Talent Hub</div>
+        <button class="nav-item" data-view="athlete-profiles" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="nav-label">Athlete Profiles</span>
+        </button>
+
+        <button class="nav-item" data-view="discover-athletes" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+              <path d="M11 8v6M8 11h6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Discover Athletes</span>
+        </button>
+
+        <button class="nav-item" data-view="coach-directory" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <path d="M20 8v6M23 11h-6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Coach Directory</span>
+        </button>
+
+        <button class="nav-item" data-view="opportunities" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Opportunities</span>
+        </button>
+
+        <button class="nav-item" data-view="statistics" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 16l4-5 4 3 5-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Statistics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-promo">
+          <div class="promo-badge">Grassroots Network</div>
+          <p class="promo-text">Connecting rural &amp; regional sports stars with national academies.</p>
+          <button class="promo-btn" data-nav="opportunities" type="button">Explore Trials</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggle" class="menu-toggle" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p class="welcome-message">Welcome back! Discover rising local athletes, coaching talent &amp; trials.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification-wrapper">
+            <button id="notificationBtn" class="icon-btn" type="button" aria-label="Notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="notification-badge" id="notificationCount">3</span>
+            </button>
+
+            <div id="notificationDropdown" class="notification-dropdown" hidden>
+              <div class="dropdown-header">
+                <span>Notifications</span>
+                <button id="clearNotificationsBtn" class="text-btn" type="button">Mark all read</button>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <span class="notif-dot green"></span>
+                  <div>
+                    <strong>National Athletics Selection Camp</strong>
+                    <p>Registration closes in 5 days for U-19 sprinters.</p>
+                  </div>
+                </li>
+                <li class="notification-item unread">
+                  <span class="notif-dot orange"></span>
+                  <div>
+                    <strong>New Scout Interest</strong>
+                    <p>3 regional academies viewed featured Cricket profiles.</p>
+                  </div>
+                </li>
+                <li class="notification-item unread">
+                  <span class="notif-dot navy"></span>
+                  <div>
+                    <strong>District Kabaddi Trials</strong>
+                    <p>Schedule updated for Western Zone grassroots trials.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="user-profile" title="Scout &amp; Coordinator Account">
+            <div class="user-avatar" aria-hidden="true">AS</div>
+            <div class="user-meta">
+              <span class="user-name">Arjun Sharma</span>
+              <span class="user-role">Lead Sports Scout</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Container -->
+      <main class="content">
+        <!-- Backend Loading & Error Banners -->
+        <div id="apiLoadingBanner" class="api-status-banner loading" hidden role="status" aria-live="polite">
+          <span class="loading-spinner spinner-dark" aria-hidden="true"></span>
+          <span id="apiLoadingText">Loading records from backend database...</span>
+        </div>
+
+        <div id="apiErrorBanner" class="api-status-banner error" hidden role="alert">
+          <div class="api-error-content">
+            <strong>Backend Connection Error</strong>
+            <p id="apiErrorText">Unable to reach the Flask API server.</p>
+          </div>
+          <button id="retryApiBtn" class="btn btn-secondary btn-sm" type="button">Retry</button>
+        </div>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="pageTitle">
+          <!-- Hero Section -->
+          <div class="hero-banner">
+            <div class="hero-bg-art" aria-hidden="true">
+              <svg viewBox="0 0 900 320" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="760" cy="70" r="160" fill="rgba(16, 185, 129, 0.14)"/>
+                <circle cx="820" cy="240" r="140" fill="rgba(249, 115, 22, 0.14)"/>
+                <path d="M-20 260 C180 180, 320 290, 560 190 C700 130, 810 155, 930 95" stroke="rgba(16, 185, 129, 0.35)" stroke-width="2.5"/>
+                <path d="M-20 290 C200 215, 360 315, 590 215 C730 155, 830 185, 930 125" stroke="rgba(249, 115, 22, 0.3)" stroke-width="2"/>
+                <ellipse cx="735" cy="165" rx="115" ry="62" transform="rotate(-14 735 165)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <ellipse cx="735" cy="165" rx="75" ry="38" transform="rotate(-14 735 165)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="hero-content">
+              <span class="hero-pill">
+                <span class="pulse-dot"></span>
+                Empowering Grassroots &amp; Regional Sports Talent
+              </span>
+              <h2 class="hero-title">Where Local Athletes Meet Elite Coaches &amp; Academies</h2>
+              <p class="hero-description">
+                Showcase verified skills, tournament milestones, and athletic performance metrics to connect rising rural and district sports talent with scouts nationwide.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-nav="athlete-registration" type="button">
+                  Register as an Athlete
+                </button>
+                <button class="btn btn-outline-light" data-nav="discover-athletes" type="button">
+                  Discover Athletes
+                </button>
+              </div>
+            </div>
+            <div class="hero-highlights">
+              <div class="hero-highlight-card">
+                <span class="highlight-value">28+</span>
+                <span class="highlight-label">Districts Covered</span>
+              </div>
+              <div class="hero-highlight-card">
+                <span class="highlight-value">94%</span>
+                <span class="highlight-label">Trial Placement Rate</span>
+              </div>
+              <div class="hero-highlight-card">
+                <span class="highlight-value">65+</span>
+                <span class="highlight-label">Partner Academies</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Four Statistics Cards -->
+          <div class="stats-grid">
+            <article class="stat-card stat-green">
+              <div class="stat-top">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <span class="stat-trend positive">+14% this month</span>
+              </div>
+              <div id="totalAthletesStat" class="stat-value">1,284</div>
+              <div class="stat-label">Total Registered Athletes</div>
+            </article>
+
+            <article class="stat-card stat-orange">
+              <div class="stat-top">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+                    <path d="M17 11l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="stat-trend positive">+8% this month</span>
+              </div>
+              <div id="totalCoachesStat" class="stat-value">196</div>
+              <div class="stat-label">Total Registered Coaches</div>
+            </article>
+
+            <article class="stat-card stat-navy">
+              <div class="stat-top">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3a14.5 14.5 0 0 0 0 18M3 12h18"/>
+                  </svg>
+                </div>
+                <span class="stat-trend neutral">All Disciplines</span>
+              </div>
+              <div id="totalSportsStat" class="stat-value">9</div>
+              <div class="stat-label">Total Sports Categories</div>
+            </article>
+
+            <article class="stat-card stat-emerald">
+              <div class="stat-top">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                    <path d="M4 22h16M10 14.66V22M14 14.66V22"/>
+                  </svg>
+                </div>
+                <span class="stat-trend positive">12 closing soon</span>
+              </div>
+              <div id="totalOpportunitiesStat" class="stat-value">42</div>
+              <div class="stat-label">Available Opportunities</div>
+            </article>
+          </div>
+
+          <!-- Quick Actions -->
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Quick Actions</h2>
+                <p class="section-subtitle">Jump directly to onboarding, talent search, or active scouting opportunities</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="quick-action-card qa-green" data-nav="athlete-registration" type="button">
+                <div class="qa-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+                    <path d="M19 8v6M22 11h-6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Register as an Athlete</h3>
+                  <p>Create your sports profile, showcase stats &amp; achievements.</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button class="quick-action-card qa-orange" data-nav="coach-registration" type="button">
+                <div class="qa-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M19 8v6M22 11h-6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Register as a Coach</h3>
+                  <p>Join as a certified coach, scout, or academy representative.</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button class="quick-action-card qa-navy" data-nav="discover-athletes" type="button">
+                <div class="qa-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Discover Athletes</h3>
+                  <p>Filter emerging sports talent by discipline, age, and region.</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button class="quick-action-card qa-teal" data-nav="opportunities" type="button">
+                <div class="qa-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                    <path d="M4 22h16M10 14.66V22M14 14.66V22"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>View Opportunities</h3>
+                  <p>Browse upcoming trials, scholarships &amp; academy camps.</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Featured Athletes -->
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Featured Athletes</h2>
+                <p class="section-subtitle">Standout local performers gaining attention from regional scouts and academies</p>
+              </div>
+              <button class="btn btn-secondary" data-nav="athlete-profiles" type="button">View All Profiles</button>
+            </div>
+            <div id="featuredAthletesGrid" class="athletes-grid"></div>
+          </section>
+
+          <!-- Featured Sports -->
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Featured Sports</h2>
+                <p class="section-subtitle">Select a discipline to explore registered local athletes and active trials</p>
+              </div>
+              <button class="btn btn-secondary" data-nav="discover-athletes" type="button">Explore Directory</button>
+            </div>
+            <div id="featuredSportsGrid" class="sports-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 2: ATHLETE REGISTRATION -->
+        <section id="view-athlete-registration" class="view-section" hidden>
+          <div id="athleteSuccessBanner" class="success-banner" hidden role="status">
+            <div class="success-icon" aria-hidden="true">&#10003;</div>
+            <div class="success-content">
+              <strong>Athlete Registered Successfully!</strong>
+              <p id="athleteSuccessText"></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-nav="athlete-profiles">View Profiles</button>
+          </div>
+
+          <div class="form-layout">
+            <form id="athleteRegForm" class="card form-card" novalidate>
+              <div class="card-header">
+                <div class="form-header-top">
+                  <h2 id="athleteFormHeading">Athlete Registration</h2>
+                  <span id="athleteEditBadge" class="edit-mode-badge" hidden>Edit Mode</span>
+                </div>
+                <p id="athleteFormSubheading">Complete your personal, sports, and performance details to create an athlete profile. Fields marked with <span class="req-mark">*</span> are required.</p>
+              </div>
+
+              <!-- 1. Personal Information -->
+              <div class="form-section-title">1. Personal Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="athName">Full Name <span class="req-mark">*</span></label>
+                  <input id="athName" name="fullName" type="text" placeholder="e.g. Rohan Deshmukh" required />
+                  <span class="field-error" id="err-athName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athDob">Date of Birth <span class="req-mark">*</span></label>
+                  <input id="athDob" name="dob" type="date" required />
+                  <span class="field-error" id="err-athDob"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athAge">Age (Auto-calculated)</label>
+                  <input id="athAge" name="age" type="number" readonly placeholder="Calculated from DOB" class="readonly-input" />
+                  <span class="field-error" id="err-athAge"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athGender">Gender <span class="req-mark">*</span></label>
+                  <select id="athGender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="err-athGender"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athEmail">Email Address <span class="req-mark">*</span></label>
+                  <input id="athEmail" name="email" type="email" placeholder="e.g. rohan.athlete@example.com" required />
+                  <span class="field-error" id="err-athEmail"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athMobile">Mobile Number <span class="req-mark">*</span></label>
+                  <input id="athMobile" name="mobile" type="tel" placeholder="e.g. 9876543210" required />
+                  <span class="field-error" id="err-athMobile"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athCity">City <span class="req-mark">*</span></label>
+                  <input id="athCity" name="city" type="text" placeholder="e.g. Satara" required />
+                  <span class="field-error" id="err-athCity"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athState">State <span class="req-mark">*</span></label>
+                  <input id="athState" name="state" type="text" placeholder="e.g. Maharashtra" required />
+                  <span class="field-error" id="err-athState"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="athPhoto">Profile Photograph</label>
+                  <div class="media-upload-box">
+                    <div id="athPhotoPreviewWrap" class="photo-preview-thumb" aria-hidden="true">
+                      <span>Photo</span>
+                    </div>
+                    <div class="upload-input-wrap">
+                      <input id="athPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+                      <small id="athPhotoHint" class="field-hint">Supported: JPG, PNG, WEBP, GIF (max 2 MB).</small>
+                      <span class="field-error" id="err-athPhoto"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Sports Information -->
+              <div class="form-section-title">2. Sports Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="athPrimarySport">Primary Sport <span class="req-mark">*</span></label>
+                  <select id="athPrimarySport" name="primarySport" required>
+                    <option value="">Choose primary sport</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Athletics">Athletics</option>
+                    <option value="Hockey">Hockey</option>
+                    <option value="Kabaddi">Kabaddi</option>
+                    <option value="Other Sports">Other Sports</option>
+                  </select>
+                  <span class="field-error" id="err-athPrimarySport"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athSecondarySport">Secondary Sport (Optional)</label>
+                  <select id="athSecondarySport" name="secondarySport">
+                    <option value="">None / Optional</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Athletics">Athletics</option>
+                    <option value="Hockey">Hockey</option>
+                    <option value="Kabaddi">Kabaddi</option>
+                    <option value="Other Sports">Other Sports</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="athPosition">Playing Position <span class="req-mark">*</span></label>
+                  <input id="athPosition" name="playingPosition" type="text" placeholder="e.g. Fast Bowler, Raider, Midfielder" required />
+                  <span class="field-error" id="err-athPosition"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athExperience">Experience in Years <span class="req-mark">*</span></label>
+                  <input id="athExperience" name="experienceYears" type="number" min="0" max="40" step="0.5" placeholder="e.g. 4" required />
+                  <span class="field-error" id="err-athExperience"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athLevel">Preferred Playing Level <span class="req-mark">*</span></label>
+                  <select id="athLevel" name="playingLevel" required>
+                    <option value="">Select playing level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Professional">Professional</option>
+                  </select>
+                  <span class="field-error" id="err-athLevel"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athAcademy">Training Academy or Club (Optional)</label>
+                  <input id="athAcademy" name="academy" type="text" placeholder="e.g. Satara Youth Sports Club" />
+                </div>
+              </div>
+
+              <!-- 3. Performance Information -->
+              <div class="form-section-title">3. Performance Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="athHeight">Height <span class="req-mark">*</span></label>
+                  <input id="athHeight" name="height" type="text" placeholder="e.g. 5'10&quot; or 178 cm" required />
+                  <span class="field-error" id="err-athHeight"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="athWeight">Weight <span class="req-mark">*</span></label>
+                  <input id="athWeight" name="weight" type="text" placeholder="e.g. 68 kg" required />
+                  <span class="field-error" id="err-athWeight"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="athPersonalBest">Personal Best or Performance Statistics <span class="req-mark">*</span></label>
+                  <input id="athPersonalBest" name="personalBest" type="text" placeholder="e.g. 11.8s in 100m, 134 km/h top speed, 24 goals in season" required />
+                  <span class="field-error" id="err-athPersonalBest"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="athAchievements">Achievements and Awards <span class="req-mark">*</span></label>
+                  <textarea id="athAchievements" name="achievements" rows="3" placeholder="List district, state, school, or club tournament medals and honors..." required></textarea>
+                  <span class="field-error" id="err-athAchievements"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="athBio">Short Biography <span class="req-mark">*</span></label>
+                  <textarea id="athBio" name="bio" rows="3" placeholder="Briefly describe your sports journey, strengths, and career goals..." required></textarea>
+                  <span class="field-error" id="err-athBio"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="athVideo">Upload Sports Performance Video</label>
+                  <div class="video-upload-box">
+                    <input id="athVideo" name="video" type="file" accept="video/mp4,video/webm,video/quicktime,video/ogg" />
+                    <small class="field-hint">Supported: MP4, WebM, MOV, OGG (max 25 MB). Videos are previewed in-session only; video file metadata is saved to the SQLite database.</small>
+                    <span class="field-error" id="err-athVideo"></span>
+                    <div id="athVideoPreviewContainer" class="video-preview-container" hidden>
+                      <video id="athVideoPreview" controls preload="metadata"></video>
+                      <div class="video-meta-row">
+                        <span id="athVideoFileName"></span>
+                        <button type="button" id="clearAthVideoBtn" class="text-btn">Remove Video</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="cancelAthleteBtn" class="btn btn-secondary">Cancel</button>
+                <button type="reset" id="resetAthleteBtn" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" id="athleteSubmitBtn" class="btn btn-primary">Register Athlete</button>
+              </div>
+            </form>
+
+            <aside class="card side-info-card">
+              <h3>Athlete Registration Tips</h3>
+              <ul class="checklist">
+                <li>Use a valid email address—duplicate emails are automatically prevented.</li>
+                <li>Your age is automatically computed from your Date of Birth.</li>
+                <li>Upload a performance video clip so scouts can preview your skills directly.</li>
+                <li>Registered athletes appear immediately in <strong>Athlete Profiles</strong> and <strong>Discover Athletes</strong>.</li>
+              </ul>
+              <div class="side-stat-box">
+                <span class="side-stat-num" id="athSidebarCount">9</span>
+                <span class="side-stat-desc">Sample &amp; registered athlete profiles currently active in directory.</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 3: COACH REGISTRATION -->
+        <section id="view-coach-registration" class="view-section" hidden>
+          <div id="coachSuccessBanner" class="success-banner" hidden role="status">
+            <div class="success-icon" aria-hidden="true">&#10003;</div>
+            <div class="success-content">
+              <strong>Coach Registered Successfully!</strong>
+              <p id="coachSuccessText"></p>
+            </div>
+          </div>
+
+          <div class="form-layout">
+            <form id="coachRegForm" class="card form-card" novalidate>
+              <div class="card-header">
+                <div class="form-header-top">
+                  <h2 id="coachFormHeading">Coach Registration</h2>
+                  <span id="coachEditBadge" class="edit-mode-badge" hidden>Edit Mode</span>
+                </div>
+                <p id="coachFormSubheading">Register as a certified coach, scout, or academy mentor. Fields marked with <span class="req-mark">*</span> are required.</p>
+              </div>
+
+              <!-- 1. Personal Information -->
+              <div class="form-section-title">1. Personal Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="coachName">Full Name <span class="req-mark">*</span></label>
+                  <input id="coachName" name="fullName" type="text" placeholder="e.g. Coach Meera Nair" required />
+                  <span class="field-error" id="err-coachName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachDob">Date of Birth <span class="req-mark">*</span></label>
+                  <input id="coachDob" name="dob" type="date" required />
+                  <span class="field-error" id="err-coachDob"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachGender">Gender <span class="req-mark">*</span></label>
+                  <select id="coachGender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="err-coachGender"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachEmail">Email Address <span class="req-mark">*</span></label>
+                  <input id="coachEmail" name="email" type="email" placeholder="e.g. meera.coach@example.com" required />
+                  <span class="field-error" id="err-coachEmail"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachMobile">Mobile Number <span class="req-mark">*</span></label>
+                  <input id="coachMobile" name="mobile" type="tel" placeholder="e.g. 9876543210" required />
+                  <span class="field-error" id="err-coachMobile"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachCity">City <span class="req-mark">*</span></label>
+                  <input id="coachCity" name="city" type="text" placeholder="e.g. Pune" required />
+                  <span class="field-error" id="err-coachCity"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachState">State <span class="req-mark">*</span></label>
+                  <input id="coachState" name="state" type="text" placeholder="e.g. Maharashtra" required />
+                  <span class="field-error" id="err-coachState"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachPhoto">Profile Photograph</label>
+                  <div class="media-upload-box">
+                    <div id="coachPhotoPreviewWrap" class="photo-preview-thumb" aria-hidden="true">
+                      <span>Photo</span>
+                    </div>
+                    <div class="upload-input-wrap">
+                      <input id="coachPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+                      <small id="coachPhotoHint" class="field-hint">Supported: JPG, PNG, WEBP, GIF (max 2 MB).</small>
+                      <span class="field-error" id="err-coachPhoto"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Professional Information -->
+              <div class="form-section-title">2. Professional Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="coachPrimarySport">Primary Sport Specialization <span class="req-mark">*</span></label>
+                  <select id="coachPrimarySport" name="primarySport" required>
+                    <option value="">Select primary sport</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Athletics">Athletics</option>
+                    <option value="Hockey">Hockey</option>
+                    <option value="Kabaddi">Kabaddi</option>
+                    <option value="Other Sports">Other Sports</option>
+                  </select>
+                  <span class="field-error" id="err-coachPrimarySport"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachSecondarySport">Secondary Sport Specialization (Optional)</label>
+                  <select id="coachSecondarySport" name="secondarySport">
+                    <option value="">None / Optional</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Athletics">Athletics</option>
+                    <option value="Hockey">Hockey</option>
+                    <option value="Kabaddi">Kabaddi</option>
+                    <option value="Other Sports">Other Sports</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachExp">Coaching Experience in Years <span class="req-mark">*</span></label>
+                  <input id="coachExp" name="experienceYears" type="number" min="0" max="60" step="0.5" placeholder="e.g. 9" required />
+                  <span class="field-error" id="err-coachExp"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachLevel">Coaching Level <span class="req-mark">*</span></label>
+                  <select id="coachLevel" name="coachingLevel" required>
+                    <option value="">Select coaching level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Professional">Professional</option>
+                  </select>
+                  <span class="field-error" id="err-coachLevel"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachCert">Coaching Certification <span class="req-mark">*</span></label>
+                  <input id="coachCert" name="certification" type="text" placeholder="e.g. NIS Diploma, BCCI Level 2, AFC B-License" required />
+                  <span class="field-error" id="err-coachCert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachCertOrg">Certification Issuing Organization <span class="req-mark">*</span></label>
+                  <input id="coachCertOrg" name="issuingOrg" type="text" placeholder="e.g. Sports Authority of India (SAI)" required />
+                  <span class="field-error" id="err-coachCertOrg"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="coachOrg">Current Academy, Club or Organization <span class="req-mark">*</span></label>
+                  <input id="coachOrg" name="currentAcademy" type="text" placeholder="e.g. Deccan Elite Sports Academy" required />
+                  <span class="field-error" id="err-coachOrg"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="coachPrevExp">Previous Coaching Experience <span class="req-mark">*</span></label>
+                  <textarea id="coachPrevExp" name="previousExperience" rows="2" placeholder="Describe past clubs, state teams, or school programs coached..." required></textarea>
+                  <span class="field-error" id="err-coachPrevExp"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="coachBio">Short Professional Biography <span class="req-mark">*</span></label>
+                  <textarea id="coachBio" name="bio" rows="3" placeholder="Highlight coaching philosophy, athlete development track record, and focus areas..." required></textarea>
+                  <span class="field-error" id="err-coachBio"></span>
+                </div>
+              </div>
+
+              <!-- 3. Additional Information -->
+              <div class="form-section-title">3. Additional Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="coachAgeGroup">Preferred Athlete Age Group <span class="req-mark">*</span></label>
+                  <select id="coachAgeGroup" name="preferredAgeGroup" required>
+                    <option value="">Select age group</option>
+                    <option value="Under 14">Under 14</option>
+                    <option value="Under 17">Under 17</option>
+                    <option value="Under 19">Under 19</option>
+                    <option value="20+ Senior">20+ Senior</option>
+                    <option value="All Age Groups">All Age Groups</option>
+                  </select>
+                  <span class="field-error" id="err-coachAgeGroup"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachPrefLocation">Preferred Location for Coaching <span class="req-mark">*</span></label>
+                  <input id="coachPrefLocation" name="preferredLocation" type="text" placeholder="e.g. Western Maharashtra &amp; Rural Districts" required />
+                  <span class="field-error" id="err-coachPrefLocation"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="coachAchievements">Coaching Achievements <span class="req-mark">*</span></label>
+                  <textarea id="coachAchievements" name="achievements" rows="2" placeholder="e.g. Coached 12 state medalists and 4 national youth campers..." required></textarea>
+                  <span class="field-error" id="err-coachAchievements"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="coachDoc">Resume or Certification Document Upload</label>
+                  <div class="doc-upload-box">
+                    <input id="coachDoc" name="document" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+                    <small id="coachDocMeta" class="field-hint">Accepted formats: PDF, DOC, DOCX, JPG, PNG (max 5 MB; metadata saved to the SQLite database).</small>
+                    <span class="field-error" id="err-coachDoc"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="cancelCoachBtn" class="btn btn-secondary">Cancel</button>
+                <button type="reset" id="resetCoachBtn" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" id="coachSubmitBtn" class="btn btn-accent">Register Coach</button>
+              </div>
+            </form>
+
+            <aside class="card side-info-card">
+              <h3>Registered Coaches (<span id="coachSidebarCount">3</span>)</h3>
+              <div id="sampleCoachesList" class="mini-coach-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 4: ATHLETE PROFILES -->
+        <section id="view-athlete-profiles" class="view-section" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Athlete Profiles Directory</h2>
+              <p class="section-subtitle">Browse detailed performance cards of featured rural and local athletes</p>
+            </div>
+            <div id="profileSportTabs" class="chip-group" role="tablist" aria-label="Filter profiles by sport"></div>
+          </div>
+          <div id="allProfilesGrid" class="athletes-grid"></div>
+
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Registered Coaches Directory</h2>
+                <p class="section-subtitle">View, edit, or delete persisted coach &amp; scout profiles</p>
+              </div>
+              <button class="btn btn-secondary" data-nav="coach-registration" type="button">+ Add Coach</button>
+            </div>
+            <div id="coachesDirectoryGrid" class="coaches-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 5: DISCOVER ATHLETES -->
+        <section id="view-discover-athletes" class="view-section" hidden>
+          <div class="card scout-context-bar">
+            <div class="scout-context-left">
+              <label for="activeCoachSelect">Active Coach / Scout Session:</label>
+              <select id="activeCoachSelect"></select>
+            </div>
+            <div class="scout-context-right">
+              <span class="shortlist-pill">Shortlisted: <strong id="activeShortlistCount">0</strong></span>
+              <button id="viewShortlistBtn" class="btn btn-secondary btn-sm" type="button">View My Shortlist</button>
+            </div>
+          </div>
+
+          <div class="card filter-panel">
+            <div class="filter-grid-expanded">
+              <div class="filter-field search-field-wide">
+                <label for="discoverSearch">Search Athletes</label>
+                <input id="discoverSearch" type="search" placeholder="Search by name, sport, location, playing position, or skills..." />
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverSport">Sport Category</label>
+                <select id="discoverSport">
+                  <option value="All">All Sports</option>
+                  <option value="Cricket">Cricket</option>
+                  <option value="Football">Football</option>
+                  <option value="Basketball">Basketball</option>
+                  <option value="Volleyball">Volleyball</option>
+                  <option value="Badminton">Badminton</option>
+                  <option value="Athletics">Athletics</option>
+                  <option value="Hockey">Hockey</option>
+                  <option value="Kabaddi">Kabaddi</option>
+                  <option value="Other Sports">Other Sports</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverAge">Age Range</label>
+                <select id="discoverAge">
+                  <option value="All">All Ages</option>
+                  <option value="U17">Under 17</option>
+                  <option value="17-19">17 – 19 Years</option>
+                  <option value="20+">20+ Years</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverGender">Gender</label>
+                <select id="discoverGender">
+                  <option value="All">All Genders</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverState">State</label>
+                <select id="discoverState">
+                  <option value="All">All States</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverCity">City</label>
+                <input id="discoverCity" type="text" placeholder="Filter by city..." />
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverExperience">Experience</label>
+                <select id="discoverExperience">
+                  <option value="All">Any Experience</option>
+                  <option value="0-2">0 – 2 Years</option>
+                  <option value="3-5">3 – 5 Years</option>
+                  <option value="6+">6+ Years</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="discoverLevel">Playing Level</label>
+                <select id="discoverLevel">
+                  <option value="All">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Professional">Professional</option>
+                </select>
+              </div>
+
+              <div class="filter-actions">
+                <button id="resetDiscoverBtn" class="btn btn-secondary" type="button">Clear Filters</button>
+              </div>
+            </div>
+            <div class="discover-meta">
+              <span id="discoverCount">Showing 0 athletes</span>
+              <span class="discover-hint">Live search &amp; multi-filter across SQLite database athlete records</span>
+            </div>
+          </div>
+
+          <div id="discoverAthletesGrid" class="athletes-grid"></div>
+        </section>
+
+        <!-- VIEW 5B: COACH DIRECTORY & SHORTLISTS -->
+        <section id="view-coach-directory" class="view-section" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Coach Directory</h2>
+              <p class="section-subtitle">Search and filter registered coaches, scouts, and academy mentors</p>
+            </div>
+            <button class="btn btn-accent" data-nav="coach-registration" type="button">+ Register New Coach</button>
+          </div>
+
+          <div class="card filter-panel">
+            <div class="filter-grid-expanded">
+              <div class="filter-field search-field-wide">
+                <label for="coachSearch">Search Coaches</label>
+                <input id="coachSearch" type="search" placeholder="Search by coach name, academy, certification, or location..." />
+              </div>
+
+              <div class="filter-field">
+                <label for="coachFilterSport">Sport Specialization</label>
+                <select id="coachFilterSport">
+                  <option value="All">All Sports</option>
+                  <option value="Cricket">Cricket</option>
+                  <option value="Football">Football</option>
+                  <option value="Basketball">Basketball</option>
+                  <option value="Volleyball">Volleyball</option>
+                  <option value="Badminton">Badminton</option>
+                  <option value="Athletics">Athletics</option>
+                  <option value="Hockey">Hockey</option>
+                  <option value="Kabaddi">Kabaddi</option>
+                  <option value="Other Sports">Other Sports</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="coachFilterLocation">Location (City / State)</label>
+                <input id="coachFilterLocation" type="text" placeholder="e.g. Pune or Haryana" />
+              </div>
+
+              <div class="filter-field">
+                <label for="coachFilterExp">Coaching Experience</label>
+                <select id="coachFilterExp">
+                  <option value="All">Any Experience</option>
+                  <option value="0-5">0 – 5 Years</option>
+                  <option value="6-10">6 – 10 Years</option>
+                  <option value="11+">11+ Years</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="coachFilterLevel">Coaching Level</label>
+                <select id="coachFilterLevel">
+                  <option value="All">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Professional">Professional</option>
+                </select>
+              </div>
+
+              <div class="filter-actions">
+                <button id="resetCoachFilterBtn" class="btn btn-secondary" type="button">Clear Filters</button>
+              </div>
+            </div>
+            <div class="discover-meta">
+              <span id="coachDiscoverCount">Showing 0 coaches</span>
+              <span class="discover-hint">Persisted in SQLite database</span>
+            </div>
+          </div>
+
+          <div id="coachDirectoryCards" class="coaches-grid"></div>
+
+          <!-- Coach Shortlisted Athletes Section -->
+          <section id="shortlistSection" class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Coach Shortlisted Athletes</h2>
+                <p class="section-subtitle">View and manage athletes shortlisted by each coach</p>
+              </div>
+              <div class="scout-context-left">
+                <label for="shortlistCoachSelect">Coach:</label>
+                <select id="shortlistCoachSelect"></select>
+              </div>
+            </div>
+            <div id="shortlistedAthletesGrid" class="athletes-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 6: OPPORTUNITIES & TRIAL INVITATIONS -->
+        <section id="view-opportunities" class="view-section" hidden>
+          <div class="preview-notice">
+            <span class="notice-badge">Full-Stack Mode</span>
+            <p>Trial invitations are persisted in the SQLite database via the Flask REST API. Opportunity applications remain simulated in-session.</p>
+          </div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Sports Opportunities</h2>
+              <p class="section-subtitle">Explore academy trials, team selections, tournaments, and talent identification camps</p>
+            </div>
+            <div id="opportunityTypeTabs" class="chip-group"></div>
+          </div>
+          <div id="opportunitiesGrid" class="opportunities-grid"></div>
+
+          <!-- Athlete Trial Invitations Inbox -->
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Athlete Trial Invitations</h2>
+                <p class="section-subtitle">Athletes can review simulated coach invitations and Accept or Reject trials</p>
+              </div>
+              <div class="invite-filters">
+                <select id="athleteInviteFilter" aria-label="Filter invitations by athlete"></select>
+                <select id="inviteStatusFilter" aria-label="Filter invitations by status">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div id="trialInvitationsGrid" class="invitations-grid"></div>
+          </section>
+
+          <!-- Coach Send Trial Invitation Form -->
+          <section id="trialInviteSection" class="section-block">
+            <form id="trialInviteForm" class="card form-card" novalidate>
+              <div class="card-header">
+                <h2>Send Trial Invitation (Coach Portal)</h2>
+                <p>Invite a registered athlete to an upcoming trial or scouting session. Invitations are saved in the SQLite database.</p>
+              </div>
+
+              <div class="form-grid" style="margin-top:18px;">
+                <div class="form-group">
+                  <label for="inviteAthleteSelect">Athlete Name <span class="req-mark">*</span></label>
+                  <select id="inviteAthleteSelect" required></select>
+                  <span class="field-error" id="err-inviteAthlete"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inviteCoachSelect">Coach Name <span class="req-mark">*</span></label>
+                  <select id="inviteCoachSelect" required></select>
+                  <span class="field-error" id="err-inviteCoach"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inviteSport">Sport <span class="req-mark">*</span></label>
+                  <select id="inviteSport" required>
+                    <option value="">Select sport</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Athletics">Athletics</option>
+                    <option value="Hockey">Hockey</option>
+                    <option value="Kabaddi">Kabaddi</option>
+                    <option value="Other Sports">Other Sports</option>
+                  </select>
+                  <span class="field-error" id="err-inviteSport"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inviteDate">Trial Date <span class="req-mark">*</span></label>
+                  <input id="inviteDate" type="date" required />
+                  <span class="field-error" id="err-inviteDate"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inviteLocation">Trial Location <span class="req-mark">*</span></label>
+                  <input id="inviteLocation" type="text" placeholder="e.g. Shiv Chhatrapati Sports Complex, Pune" required />
+                  <span class="field-error" id="err-inviteLocation"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inviteStatus">Invitation Status</label>
+                  <input id="inviteStatus" type="text" value="Pending" readonly class="readonly-input" />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="inviteMessage">Message <span class="req-mark">*</span></label>
+                  <textarea id="inviteMessage" rows="3" placeholder="Include reporting time, gear requirements, and trial format..." required></textarea>
+                  <span class="field-error" id="err-inviteMessage"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Clear</button>
+                <button type="submit" id="inviteSubmitBtn" class="btn btn-primary">Send Trial Invitation</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <!-- VIEW 7: STATISTICS -->
+        <section id="view-statistics" class="view-section" hidden>
+          <div class="stats-overview-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Active Rural Districts</span>
+              <strong class="kpi-value">28</strong>
+              <span class="kpi-note">Across 6 regional zones</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Verified Trial Invites</span>
+              <strong class="kpi-value">312</strong>
+              <span class="kpi-note">Issued this quarter</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Coach-to-Athlete Ratio</span>
+              <strong class="kpi-value">1 : 6.5</strong>
+              <span class="kpi-note">Active mentorship capacity</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Scholarship Seats</span>
+              <strong class="kpi-value">85</strong>
+              <span class="kpi-note">2026–2027 intake</span>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Registered Athletes by Sport</h3>
+                <p>Distribution across the 9 platform sports categories</p>
+              </div>
+              <div id="sportDistributionChart" class="bar-chart-list"></div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Scouting Funnel &amp; Regional Reach</h3>
+                <p>Static platform analytics snapshot</p>
+              </div>
+              <div class="funnel-list">
+                <div class="funnel-item">
+                  <div class="funnel-head">
+                    <span>Grassroots Profiles Created</span>
+                    <strong>1,284 (100%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill green" style="width: 100%"></div></div>
+                </div>
+                <div class="funnel-item">
+                  <div class="funnel-head">
+                    <span>Coach Evaluations Completed</span>
+                    <strong>910 (71%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill teal" style="width: 71%"></div></div>
+                </div>
+                <div class="funnel-item">
+                  <div class="funnel-head">
+                    <span>Shortlisted for Academy Trials</span>
+                    <strong>468 (36%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill orange" style="width: 36%"></div></div>
+                </div>
+                <div class="funnel-item">
+                  <div class="funnel-head">
+                    <span>Academy / Scholarship Selections</span>
+                    <strong>142 (11%)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill navy" style="width: 18%"></div></div>
+                </div>
+              </div>
+
+              <div class="zone-grid">
+                <div class="zone-pill"><span>North Zone</span><strong>340</strong></div>
+                <div class="zone-pill"><span>West Zone</span><strong>395</strong></div>
+                <div class="zone-pill"><span>South Zone</span><strong>312</strong></div>
+                <div class="zone-pill"><span>East &amp; Central</span><strong>237</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Profile Detail Modal (Athletes & Coaches) -->
+  <div id="athleteModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalAthleteName">
+    <div class="modal-card modal-card-lg">
+      <button id="closeAthleteModal" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div id="athleteModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card confirm-modal-card">
+      <div class="confirm-modal-body">
+        <div class="confirm-icon" aria-hidden="true">!</div>
+        <h3 id="confirmModalTitle">Confirm Deletion</h3>
+        <p id="confirmModalMessage">Are you sure you want to delete this profile? This action cannot be undone.</p>
+        <div class="confirm-actions">
+          <button id="confirmCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Delete Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
