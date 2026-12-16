@@ -5,8 +5,7 @@ import json
 import os
 import re
 import sqlite3
-
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 try:
@@ -1719,6 +1718,17 @@ def create_app():
         finally:
             if conn is not None:
                 conn.close()
+                FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+    @app.route("/")
+    def serve_index():
+        return send_from_directory(FRONTEND_DIR, "index.html")
+
+    @app.route("/<path:filename>")
+    def serve_static_files(filename):
+        if filename.startswith("api/"):
+            return error_response("Requested resource or endpoint not found.", 404)
+        return send_from_directory(FRONTEND_DIR, filename)
 
     # -----------------------------------------------------------------------
     # Global JSON Error Handlers
